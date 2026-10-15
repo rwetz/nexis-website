@@ -1,4 +1,4 @@
-# Nexis Project Page — Content & Asset Extract
+# Nexis Project Page: Content & Asset Extract
 
 Source: `minimal-design` branch, [src/components/Nexis.jsx](src/components/Nexis.jsx) (as of extraction, 1481 lines).
 Route: `#nexis` (hash-routed subpage, see `src/App.jsx`, `src/components/CommandPalette.jsx`, `src/components/Projects.jsx`, `src/components/Hero.jsx`).
@@ -13,7 +13,7 @@ Screenshot assets copied to `nexis-site-assets/` in this repo root:
 
 > Open-source, AI-native terminal and developer environment built with Tauri and React. Under 10 MB, zero telemetry, runs on your own API keys.
 
-- Forked from **Terax** by **crynta** (https://github.com/crynta/terax-ai, https://github.com/crynta) — extended with additional features, panels, and AI integrations under the **Apache-2.0** license.
+- Forked from **Terax** by **crynta** (https://github.com/crynta/terax-ai, https://github.com/crynta), extended with additional features, panels, and AI integrations under the **Apache-2.0** license.
 - Attribution block on the page links: `terax-ai` repo, `crynta` GitHub profile, and a YouTube channel (https://www.youtube.com/channel/UC59t7lAzjS0yA6HTk9Eg34A).
 - Repo: https://github.com/rwetz/Nexis
 - Releases: https://github.com/rwetz/Nexis/releases
@@ -27,29 +27,29 @@ The page fetches live stats via `useNexisGithub()`:
 - Fallback version if fetch fails: `v1.13.0`.
 
 ### Stats strip (hero)
-- `{version}` — Latest release
-- `< 10 MB` — App size
-- `0` — Telemetry
-- `3` — Platforms
-- `{gh.stars}` — GitHub stars (only shown once fetched)
+- `{version}`: Latest release
+- `< 10 MB`: App size
+- `0`: Telemetry
+- `3`: Platforms
+- `{gh.stars}`: GitHub stars (only shown once fetched)
 
 ## 3. Page sections (in order)
 
-1. **Nav** — sticky, dot-grid background, signature image linking to `#hero`, "/" separator, Nexis logo + wordmark.
-2. **Hero** — "Project" eyebrow, logo + "Nexis" H1, description paragraph, attribution/fork-credit box, CTA buttons (**View on GitHub** with star count, **Download {version}**), stats strip.
-3. **Features grid** — "Everything in one window." 10 feature cards (icon, title, color, bullet list) — see §4.
-4. **Shortcuts + Panels** (dark section, bg `#181d26`) — two columns: keyboard shortcuts list and sidebar-panel pill list — see §5 and §6.
-5. **Screenshot showcase** — "Built for real workflows." 2-column grid of 8 captioned screenshots — see §7.
-6. **Interactive demo** — "Try it yourself." Full embedded fake-IDE demo (`NexisDemo`) — see §8.
-7. **CTA (dark)** — "Star the repo, file issues, or open a pull request." + GitHub button.
+1. **Nav**: sticky, dot-grid background, signature image linking to `#hero`, "/" separator, Nexis logo + wordmark.
+2. **Hero**: "Project" eyebrow, logo + "Nexis" H1, description paragraph, attribution/fork-credit box, CTA buttons (**View on GitHub** with star count, **Download {version}**), stats strip.
+3. **Features grid**: "Everything in one window." 10 feature cards (icon, title, color, bullet list): see §4.
+4. **Shortcuts + Panels** (dark section, bg `#181d26`), two columns: keyboard shortcuts list and sidebar-panel pill list, see §5 and §6.
+5. **Screenshot showcase**: "Built for real workflows." 2-column grid of 8 captioned screenshots: see §7.
+6. **Interactive demo**: "Try it yourself." Full embedded fake-IDE demo (`NexisDemo`): see §8.
+7. **CTA (dark)**: "Star the repo, file issues, or open a pull request." + GitHub button.
 
 ## 4. Features (10 cards)
 
 | Icon | Title | Color | Bullets |
 |---|---|---|---|
-| Terminal | Terminal | `#4ade80` (green) | Full PTY — PowerShell, cmd, WSL distros · Unlimited tabs + split panes · Shell integration & history search · WebGL xterm.js rendering |
+| Terminal | Terminal | `#4ade80` (green) | Full PTY: PowerShell, cmd, WSL distros · Unlimited tabs + split panes · Shell integration & history search · WebGL xterm.js rendering |
 | FileCode2 | Code Editor | `#60a5fa` (blue) | JS/TS, Python, Rust, HTML, CSS, Markdown, JSON · AI inline autocomplete & per-hunk diff approval · Vim mode + Prettier formatting · Minimap, breadcrumbs, F2 rename |
-| Bot | AI Agent | `#a78bfa` (purple) | Reads & edits files, runs shell commands · Searches the codebase, spawns sub-agents · Claude, GPT-4, Gemini, Ollama support · Keys stored in OS keychain — zero telemetry |
+| Bot | AI Agent | `#a78bfa` (purple) | Reads & edits files, runs shell commands · Searches the codebase, spawns sub-agents · Claude, GPT-4, Gemini, Ollama support · Keys stored in OS keychain: zero telemetry |
 | GitBranch | Git & Source Control | `#f97316` (orange) | Staging, diffs, and commit history · Conflict resolution & stash management · Worktrees & PR description generation |
 | Code2 | Debugger | `#f87171` (red) | DAP-based debugger · Breakpoints & debug toolbar · Variable inspection & call stack |
 | Zap | Language Intelligence | `#2dd4bf` (teal) | LSP completions & go-to-definition · Hover docs & inline diagnostics · Symbol search & F2 rename |
@@ -77,7 +77,7 @@ The page fetches live stats via `useNexisGithub()`:
 
 Files, Recent Files, Source Control, Processes, Outline, Debugger, Tests, Build, Bookmarks, Ports, Profiles, REPL, Snippets, Database, Code Review, Agent Queue, Symbol Search, AI Refactor, Prompt Templates, Workspace Notes, Shell Snippets, SSH, Release
 
-(Note: the interactive demo's `SidebarRail` rail-icon list is similar but not identical — it includes items like "Files", "Recent Files", "Source Control" (badge 2), "Processes", "Ports", "Profiles", "REPL", "Outline", "Snippets", "Tests", "Database", "Build", "Code Review", "Agent Queue", "Symbol Search", "AI Refactor", "Share", "Prompt Templates", "Bookmarks", "Notes", "Shell Snippets", "SSH", "Release" — 22 icons plus a commit-history button.)
+(Note: the interactive demo's `SidebarRail` rail-icon list is similar but not identical (it includes items like "Files", "Recent Files", "Source Control" (badge 2), "Processes", "Ports", "Profiles", "REPL", "Outline", "Snippets", "Tests", "Database", "Build", "Code Review", "Agent Queue", "Symbol Search", "AI Refactor", "Share", "Prompt Templates", "Bookmarks", "Notes", "Shell Snippets", "SSH", "Release") 22 icons plus a commit-history button.)
 
 ## 7. Screenshot showcase (12 entries)
 
@@ -135,16 +135,16 @@ teal:     #2dd4bf
     README.md
   ```
   Clicking a directory toggles open/closed; clicking a file opens/selects it (opens a new editor tab if not already open). `globals.css` and `App.tsx` show an "M" (modified) badge. File icon colors by extension: tsx/ts/jsx → blue, js → `#f0db4f`, css → purple, json → yellow, md → muted.
-- **Sidebar rail** (`SidebarRail`) — horizontal scrollable strip of 22 icon buttons (Files, Recent Files, Source Control [badge 2], Processes, Ports, Profiles, REPL, Outline, Snippets, Tests, Database, Build, Code Review, Agent Queue, Symbol Search, AI Refactor, Share, Prompt Templates, Bookmarks, Notes, Shell Snippets, SSH, Release) plus a commit-history icon. Only visual state changes on click (`railView`), no content changes currently wired to it.
+- **Sidebar rail** (`SidebarRail`): horizontal scrollable strip of 22 icon buttons (Files, Recent Files, Source Control [badge 2], Processes, Ports, Profiles, REPL, Outline, Snippets, Tests, Database, Build, Code Review, Agent Queue, Symbol Search, AI Refactor, Share, Prompt Templates, Bookmarks, Notes, Shell Snippets, SSH, Release) plus a commit-history icon. Only visual state changes on click (`railView`), no content changes currently wired to it.
 - Sidebar auto-collapses via `ResizeObserver` when the demo container narrows below 560px.
 
 ### 8.4 Tabs
 Initial tabs: `zsh` (terminal, Terminal icon), `App.tsx` (editor), `globals.css` (editor). Tabs are closable (X button appears on hover); closing the active tab activates the last remaining tab. "+" button present but non-functional (decorative "new tab").
 
-### 8.5 Terminal pane (`TerminalPane`) — the interactive terminal
+### 8.5 Terminal pane (`TerminalPane`): the interactive terminal
 Fully functional mini shell simulator:
 - Prompt string: `ryan@nexis ~/nexis $`
-- Intro line: `Nexis {version} — type help for demo commands` (yellow "help").
+- Intro line: `Nexis {version}, type help for demo commands` (yellow "help").
 - **Canned commands** (`CANNED_CMDS`), case-sensitive exact match on trimmed input:
   - `help` → lists demo commands (ls, git status, git log, nexis -v, clear)
   - `ls` → `src  src-tauri  public  package.json  tsconfig.json  README.md  vite.config.ts` (dirs in blue)
@@ -168,8 +168,8 @@ Fully functional mini shell simulator:
   - tsx: comments, strings, keywords (`import export from default const let var return function type interface extends implements if else for while async await void null undefined true false`), capitalized identifiers, `@decorators`.
   - css: comments, `@rules`, `--custom-properties`, values, property names.
 - Two canned file contents in `EDITOR_CONTENT`:
-  - **`App.tsx`** — a fictional Nexis `App.tsx` source (imports ResizablePanelGroup, ErrorBoundary, QuickFilePicker, WorkspaceSwitcher, CommandPalette, TooltipProvider, useSidebarState, useDialogCoordinator, FloatingAiPanel/hasAnyKey/useChatStore from `@/modules/ai`, AiComposerProvider, EditorStack, FileExplorer, Header, SidebarRail, StatusBar, TerminalStack, useTabs/useWorkspaceCwd) rendering the shell layout.
-  - **`globals.css`** — Tailwind v4 `@theme` setup with oklch light/dark color tokens (background, foreground, card, primary, muted, muted-foreground, border, radius) — this mirrors the *real* site's own `globals.css` theme convention.
+  - **`App.tsx`**: a fictional Nexis `App.tsx` source (imports ResizablePanelGroup, ErrorBoundary, QuickFilePicker, WorkspaceSwitcher, CommandPalette, TooltipProvider, useSidebarState, useDialogCoordinator, FloatingAiPanel/hasAnyKey/useChatStore from `@/modules/ai`, AiComposerProvider, EditorStack, FileExplorer, Header, SidebarRail, StatusBar, TerminalStack, useTabs/useWorkspaceCwd) rendering the shell layout.
+  - **`globals.css`**: Tailwind v4 `@theme` setup with oklch light/dark color tokens (background, foreground, card, primary, muted, muted-foreground, border, radius), this mirrors the *real* site's own `globals.css` theme convention.
 - Any other opened file (no canned content) shows just its filename centered in the pane as a placeholder.
 
 ### 8.7 AI panel (`AIPanel`, toggled via Sparkles button)
@@ -178,8 +178,8 @@ Fully functional mini shell simulator:
   1. User: "can you extract the tab-open logic in App.tsx into a custom hook?"
   2. AI: explains plan to extract `useTabs`, shows a tool-call chip `str_replace_editor` → `src/modules/tabs/useTabs.ts` (status: done, green dot).
   3. User: "looks good, also add a pinTab function"
-  4. AI: "Done — added `pinTab(id)` that converts a preview tab to persistent. I've also updated `TabBar` to call it on double-click."
-- Typing a message and hitting Enter (no shift) appends it as a user bubble, clears input, then after 600ms appends an AI "Working on it…" bubble with an animated 3-dot bounce indicator (not a real completion — it never resolves further).
+  4. AI: "Done, added `pinTab(id)` that converts a preview tab to persistent. I've also updated `TabBar` to call it on double-click."
+- Typing a message and hitting Enter (no shift) appends it as a user bubble, clears input, then after 600ms appends an AI "Working on it…" bubble with an animated 3-dot bounce indicator (not a real completion: it never resolves further).
 - Footer hint: `@ files · # snippets · /commands`.
 
 ### 8.8 Status bar
@@ -189,10 +189,10 @@ Fully functional mini shell simulator:
 
 ## 9. Integration points elsewhere in the site (minimal-design branch)
 
-- `src/App.jsx` — `isNexis = hash === '#nexis'`; renders `<Nexis />` inside a `motion.div key="nexis"` using shared `subpageProps` transition; also has a nav link `href="#nexis"` at line 344.
-- `src/components/CommandPalette.jsx` — command palette entry: `{ id: 'nexis', label: 'Nexis', icon: Terminal, hash: '#nexis' }`.
-- `src/components/Hero.jsx` — mentions "Nexis" (project listing) and links to `https://github.com/rwetz/Nexis`.
-- `src/components/Projects.jsx` — project card for Nexis includes an extra icon-link (`Terminal` icon) to `#nexis` alongside the normal GitHub icon link, shown only `if (project.title === 'Nexis')`.
+- `src/App.jsx`: `isNexis = hash === '#nexis'`; renders `<Nexis />` inside a `motion.div key="nexis"` using shared `subpageProps` transition; also has a nav link `href="#nexis"` at line 344.
+- `src/components/CommandPalette.jsx`, command palette entry: `{ id: 'nexis', label: 'Nexis', icon: Terminal, hash: '#nexis' }`.
+- `src/components/Hero.jsx`, mentions "Nexis" (project listing) and links to `https://github.com/rwetz/Nexis`.
+- `src/components/Projects.jsx`: project card for Nexis includes an extra icon-link (`Terminal` icon) to `#nexis` alongside the normal GitHub icon link, shown only `if (project.title === 'Nexis')`.
 
 ## 10. Assets
 
@@ -200,7 +200,7 @@ Fully functional mini shell simulator:
 |---|---|---|
 | `logo (1) (1).png` | `src/assets/logo (1) (1).png` | Nexis app icon (`NexisLogo`), used in nav and hero, 22% border-radius |
 | `signature.png` | `src/assets/signature.png` | Site signature mark in Nexis page nav, links to `#hero` |
-| `*.webp` showcase shots | `assets/*.webp` | Screenshot showcase — see `SCREENSHOTS` in `lib/content.ts` |
+| `*.webp` showcase shots | `assets/*.webp` | Screenshot showcase: see `SCREENSHOTS` in `lib/content.ts` |
 
 
 ## 11. Icons used (lucide-react)
