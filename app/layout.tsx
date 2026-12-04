@@ -1,32 +1,42 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
+// ╔══════════════════════════════════════╗
+// ║  Ryan Wetzstein                      ║
+// ║  Website                             ║
+// ║  2026                                ║
+// ╚══════════════════════════════════════╝
+
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { SITE } from "@/lib/content";
 import "./globals.css";
 
-// Latin subsets of Inter and JetBrains Mono, weights 400-600.
-// Original sources and OFL licenses live beside the subsets.
-const inter = localFont({
-  src: "../assets/fonts/nexis-sans.woff2",
-  variable: "--font-inter",
-  preload: false,
-  weight: "400 600",
-  display: "optional",
-});
-const jetbrains = localFont({
-  src: "../assets/fonts/nexis-mono.woff2",
-  variable: "--font-jetbrains",
-  weight: "400 600",
-  display: "optional",
-  preload: false,
-});
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nexisdev.org"),
   title: "Nexis",
-  description: "Nexis is an open-source, AI-native terminal and developer environment with local ML, repository intelligence, SVG tools, and no built-in usage analytics.",
+  description: SITE.description,
+  openGraph: {
+    title: "Nexis",
+    description: SITE.tagline,
+    images: [{ url: "/media/welcome.webp", width: 1920, height: 1080 }],
+  },
+  icons: { icon: "/favicon.svg" },
 };
-export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
+
+export const viewport: Viewport = {
+  themeColor: "#0a0d10",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable} h-full`}>
-      <head><link rel="preload" as="image" type="image/avif" media="(max-width: 767px)" href="/nexis/editor-mobile.avif" fetchPriority="high" /><link rel="preload" media="(min-width: 768px)" as="image" type="image/avif" href="/nexis/editor-800.avif" imageSrcSet="/nexis/editor-480.avif 480w, /nexis/editor-800.avif 800w, /nexis/editor-1200.avif 1200w" imageSizes="(min-width: 1280px) 1200px, calc(100vw - 40px)" fetchPriority="high" /><meta name="referrer" content="strict-origin-when-cross-origin" /></head>
-      <body className="min-h-full">{children}<script src="/site.js" defer /></body>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <head>
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <noscript>
+          <style>{"main [style*='opacity:0']{opacity:1!important;filter:none!important;transform:none!important}"}</style>
+        </noscript>
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

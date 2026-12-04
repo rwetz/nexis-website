@@ -1,13 +1,21 @@
+// ╔══════════════════════════════════════╗
+// ║  Ryan Wetzstein                      ║
+// ║  Website                             ║
+// ║  2026                                ║
+// ╚══════════════════════════════════════╝
+
 import Link from "next/link";
+import { Mark } from "@/components/site/ui";
 
 export default function NotFound() {
-  return <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-canvas px-5 text-center text-ink">
-    <p className="font-mono text-sm text-primary">404 / PAGE NOT FOUND</p>
-    <h1 className="text-4xl font-semibold tracking-tight">Lost your way?</h1>
-    <p className="max-w-md text-body">This page may have moved. Start at the homepage or find the answer in the wiki.</p>
-    <div className="flex gap-4 text-sm font-semibold">
-      <Link href="/" className="rounded-lg bg-primary px-5 py-3 text-white">Go home</Link>
-      <a href="https://wiki.nexisdev.org" className="rounded-lg border border-hairline px-5 py-3">Open wiki</a>
-    </div>
-  </main>;
+  return (
+    <main className="flex min-h-[100dvh] flex-col items-center justify-center gap-8 px-5 text-center">
+      <Mark className="size-16 text-fg" />
+      <h1 className="chrome-text text-[clamp(5rem,16vw,12rem)] font-semibold leading-none tracking-[-0.07em]">404</h1>
+      <div className="flex gap-3 text-sm font-medium">
+        <Link href="/" className="rounded-full bg-fg px-5 py-3 text-bg">Home</Link>
+        <a href="https://wiki.nexisdev.org" className="rounded-full px-5 py-3 ring-1 ring-inset ring-white/15">Wiki</a>
+      </div>
+    </main>
+  );
 }

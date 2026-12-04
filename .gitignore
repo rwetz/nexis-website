@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 1440p60 footage masters and full-size stills (large; kept local)
+/media-masters/

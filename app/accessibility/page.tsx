@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SitePage } from "@/components/nexis/site-page";
+import { SitePage } from "@/components/site/site-page";
 
 export const metadata: Metadata = { title: "Accessibility | Nexis" };
 
