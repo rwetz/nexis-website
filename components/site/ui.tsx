@@ -83,7 +83,7 @@ export function Pill({
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-dim ring-1 ring-inset ring-white/10">
+    <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[13px] font-medium tracking-[-0.005em] text-soft ring-1 ring-inset ring-white/10">
       {children}
     </span>
   );

@@ -23,7 +23,7 @@ export function Footer() {
         <div className="flex items-center gap-3 text-sm text-dim">
           <Mark className="size-5 text-fg" />
           <span>
-            Fork of{" "}
+            Inspired by{" "}
             <a href={ATTRIBUTION.terax} className="text-soft underline-offset-4 hover:underline">
               Terax
             </a>{" "}

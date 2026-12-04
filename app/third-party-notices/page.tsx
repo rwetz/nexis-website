@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Third-party notices | Nexis" };
 
 export default function ThirdPartyNotices() {
   return <SitePage title="Third-party notices">
-    <p>The website source is MIT licensed. The Nexis desktop application is an Apache-2.0 licensed fork of <a href="https://github.com/crynta/terax-ai">Terax</a>. These are separate codebases.</p>
+    <p>The website source is MIT licensed. The Nexis desktop application is Apache-2.0 licensed and inspired by <a href="https://github.com/crynta/terax-ai">Terax</a> (Apache-2.0), whose notices it keeps. These are separate codebases.</p>
     <h2>Fonts</h2>
     <p>Geist and Geist Mono by Vercel, under the SIL Open Font License 1.1. The 3D lettering in the glass section uses a copy of Geist SemiBold served from this site.</p>
     <h2>Libraries</h2>

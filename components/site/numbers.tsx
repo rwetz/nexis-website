@@ -34,7 +34,7 @@ export function Numbers() {
       <dl className="mx-auto grid max-w-[1400px] grid-cols-2 gap-y-14 md:grid-cols-4">
         {NUMBERS.map((n, i) => (
           <Reveal key={n.label} delay={i * 0.08} className="flex flex-col-reverse gap-3 border-l border-line pl-6">
-            <dt className="font-mono text-[11px] uppercase tracking-[0.22em] text-faint">{n.label}</dt>
+            <dt className="text-[15px] font-medium tracking-[-0.01em] text-dim">{n.label}</dt>
             <dd className="text-[clamp(3rem,6.5vw,6rem)] font-semibold leading-none tracking-[-0.06em]">
               {n.prefix && <span className="text-dim">{n.prefix}</span>}
               <Count to={n.value} />

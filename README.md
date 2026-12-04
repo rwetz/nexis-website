@@ -89,11 +89,16 @@ Static export (`output: "export"`) deployed to GitHub Pages by
 `main`. The WebGL stages are client-only dynamic imports, so three.js (about 1 MB)
 loads after the page is interactive and never blocks the HTML.
 
+| Task | Where |
+|---|---|
+| Update for a release | [`docs/RELEASE.md`](docs/RELEASE.md): version, the "New." cards in `lib/whats-new.ts`, numbers |
+| Check frame rate | Open the site with `?perf` for a live FPS meter per section |
+
 ## License
 
 Site code is [MIT](LICENSE). Third-party work is listed in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Nexis itself is Apache-2.0, a fork
-of [Terax](https://github.com/crynta/terax-ai) by crynta.
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Nexis itself is Apache-2.0, inspired
+by [Terax](https://github.com/crynta/terax-ai) by crynta.
 
 ---
 

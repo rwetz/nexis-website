@@ -149,6 +149,12 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Tight tracking pulls the last glyph past the box, and background-clip
+     paints only inside it. Pad the box out and pull the layout back in. */
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   animation: chrome-sweep 7s var(--ease) infinite;
 }
 @keyframes chrome-sweep {

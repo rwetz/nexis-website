@@ -33,7 +33,7 @@ export const Outro = forwardRef<HTMLElement, { version: string }>(function Outro
         </Pill>
       </Reveal>
       <Reveal delay={0.25}>
-        <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-faint">Windows · macOS · Linux</p>
+        <p className="mt-8 text-[15px] font-medium tracking-[-0.01em] text-dim">Windows · macOS · Linux</p>
       </Reveal>
     </section>
   );

@@ -9,7 +9,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { REEL } from "@/lib/content";
-import { EASE, EASE_OUT } from "@/lib/stage-store";
+import { EASE, EASE_OUT, scrollToY } from "@/lib/stage-store";
 import { LoopVideo } from "./ui";
 
 /**
@@ -25,6 +25,13 @@ export function Reel() {
     const i = Math.min(REEL.length - 1, Math.max(0, Math.floor(v * REEL.length * 0.999)));
     setActive((prev) => (prev === i ? prev : i));
   });
+  const jump = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const travel = el.offsetHeight - window.innerHeight;
+    scrollToY(top + travel * ((i + 0.5) / REEL.length));
+  };
   const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
   const clip = REEL[active];
 
@@ -41,14 +48,18 @@ export function Reel() {
           <ol className="flex gap-6 md:flex-col md:gap-3">
             {REEL.map((r, i) => (
               <li key={r.id} className={i === active ? "" : "hidden md:block"}>
-                <motion.span
-                  className="block origin-left font-semibold tracking-[-0.05em] text-[clamp(1.5rem,4.2vw,4.25rem)] leading-[0.95]"
+                <motion.button
+                  type="button"
+                  onClick={() => jump(i)}
+                  aria-current={i === active ? "true" : undefined}
+                  className="block origin-left cursor-pointer text-left font-semibold tracking-[-0.05em] text-[clamp(1.5rem,4.2vw,4.25rem)] leading-[0.95] outline-none focus-visible:underline"
                   animate={{ opacity: i === active ? 1 : 0.18, x: i === active ? 0 : -6 }}
+                  whileHover={i === active ? undefined : { opacity: 0.55, x: 0 }}
                   transition={{ duration: 0.8, ease: EASE }}
                 >
                   <span className="mr-3 align-top font-mono text-[0.22em] tracking-normal text-brand">{r.label}</span>
                   {r.title}
-                </motion.span>
+                </motion.button>
               </li>
             ))}
             <li aria-hidden className="mt-8 hidden h-px w-40 overflow-hidden bg-white/10 md:block">

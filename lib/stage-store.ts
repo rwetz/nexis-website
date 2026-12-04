@@ -21,7 +21,19 @@ export const stage = {
   py: 0,
   /** Bumped on each intro trigger; spikes the liquid ripple. */
   pulse: 0,
+  /** 0..1 across the pinned glass section; scrubs the glass mark. */
+  glass: 0,
 };
+
+/** Smooth-scrolls through Lenis when it is running, natively otherwise. */
+let scroller: ((y: number) => void) | null = null;
+export function setScroller(fn: ((y: number) => void) | null) {
+  scroller = fn;
+}
+export function scrollToY(y: number) {
+  if (scroller) scroller(y);
+  else window.scrollTo({ top: y, behavior: "smooth" });
+}
 
 export const EASE = [0.32, 0.72, 0, 1] as const;
 export const EASE_OUT = [0.16, 1, 0.3, 1] as const;

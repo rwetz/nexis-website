@@ -10,7 +10,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { animate, motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
-import { stage, EASE } from "@/lib/stage-store";
+import { stage, EASE, setScroller } from "@/lib/stage-store";
 import { useNexisGithub } from "@/lib/use-nexis-github";
 import { Nav } from "./nav";
 import { Hero } from "./hero";
@@ -21,6 +21,7 @@ import { Numbers } from "./numbers";
 import { Glass } from "./glass";
 import { Outro } from "./outro";
 import { Footer } from "./footer";
+import { PerfHud } from "./perf-hud";
 
 const ChromeStage = dynamic(() => import("@/components/stage/chrome-stage"), { ssr: false });
 
@@ -45,6 +46,7 @@ export function Experience() {
     window.scrollTo(0, 0);
     const l = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, touchMultiplier: 1.2 });
     lenis.current = l;
+    setScroller((y) => l.scrollTo(y, { duration: 1.4 }));
     l.stop();
     let raf = requestAnimationFrame(function loop(time) {
       l.raf(time);
@@ -52,6 +54,7 @@ export function Experience() {
     });
     return () => {
       cancelAnimationFrame(raf);
+      setScroller(null);
       l.destroy();
     };
   }, []);
@@ -171,6 +174,7 @@ export function Experience() {
       )}
 
       <Nav visible={entered} version={gh.version} />
+      <PerfHud />
 
       <main id="main-content" tabIndex={-1} className="relative z-10">
         <Hero ref={heroRef} entered={entered} version={gh.version} />

@@ -62,6 +62,6 @@ export const SURFACES = [
 export const NUMBERS = [
   { value: 10, prefix: "<", suffix: " MB", label: "Install" },
   { value: 0, prefix: "", suffix: "", label: "Telemetry" },
-  { value: 14, prefix: "", suffix: "", label: "AI providers" },
+  { value: 18, prefix: "", suffix: "", label: "AI providers" },
   { value: 3, prefix: "", suffix: "", label: "Platforms" },
 ] as const;
