@@ -1,6 +1,6 @@
 # Site plan
 
-## Looping video showcase (replaces the removed terminal demo) — done 2026-10-02
+## Looping video showcase (replaces the removed terminal demo): done 2026-10-02
 
 Shipped as `components/nexis/showcase-loop.tsx` (section `#tour`) with
 `public/video/nexis-showcase.{webm,mp4}` (2.1 MB / 1.7 MB, 1280×800, 26.3 s) and a

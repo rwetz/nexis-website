@@ -15,7 +15,7 @@ export function FeaturesGrid() {
         </h2>
         <p className="mt-4 max-w-xl text-white/60">
           A terminal, editor, AI agent, local ML lab, repository map, and SVG
-          studio — organized around the work you actually do.
+          studio: organized around the work you actually do.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

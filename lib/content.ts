@@ -54,7 +54,7 @@ export const FEATURES: Feature[] = [
     title: "Terminal",
     color: "#4ade80",
     bullets: [
-      "Full PTY — PowerShell, cmd, WSL distros",
+      "Full PTY: PowerShell, cmd, WSL distros",
       "Unlimited tabs + split panes",
       "Shell integration & history search",
       "WebGL xterm.js rendering",
@@ -159,7 +159,7 @@ export const FEATURES: Feature[] = [
     color: "#38bdf8",
     bullets: [
       "Machine-wide repository status",
-      "Isometric map — files as buildings",
+      "Isometric map: files as buildings",
       "53-week commit heatmap from local git",
     ],
   },
