@@ -1,33 +1,14 @@
 # Third-party notices
 
-## React Bits
+The website source is MIT licensed. Bundled third-party work:
 
-Adapted components: `components/nexis/react-bits/magnet.tsx` and `components/nexis/react-bits/spotlight-card.tsx`.
-Upstream: https://github.com/DavidHDev/react-bits
-These components are excluded from the website's MIT license and remain subject to the following upstream terms.
+| Work | Use | License |
+|---|---|---|
+| [Geist, Geist Mono](https://github.com/vercel/geist-font) | Site type; `public/fonts/geist-semibold.ttf` for the 3D lettering | SIL OFL 1.1 |
+| [three.js](https://github.com/mrdoob/three.js) | WebGL rendering, SVG extrusion | MIT |
+| [React Three Fiber](https://github.com/pmndrs/react-three-fiber), [drei](https://github.com/pmndrs/drei) | React renderer, environment lighting, transmission material, 3D text | MIT |
+| [Lenis](https://github.com/darkroomengineering/lenis) | Smooth scroll | MIT |
+| [Motion](https://github.com/motiondivision/motion) | Scroll and entry animation | MIT |
+| [webgl-noise](https://github.com/ashima/webgl-noise) (Ian McEwan, Stefan Gustavson) | 3D simplex noise in `components/stage/liquid-chrome.ts` | MIT |
 
-MIT + Commons Clause License Condition v1.0
-
-Copyright (c) 2026 David Haz
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-## Commons Clause Restriction
-
-You may use this Software, including for any commercial purpose, **so long as you do not sell, sublicense, or redistribute the components themselves-whether alone, in a bundle, or as a ported version.**
-
-## No Warranty
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Full license texts ship inside each package under `node_modules/`.

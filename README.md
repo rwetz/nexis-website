@@ -1,135 +1,104 @@
 <p align="center">
-  <img src="assets/logo.png" width="128" alt="Nexis logo">
+  <img src="assets/logo.png" width="128" alt="Nexis logo: the heptagram mark on a dark tile">
 </p>
 
-<h1 align="center">Nexis marketing site</h1>
+<h1 align="center">Nexis website</h1>
 
 <p align="center">
-  The single-page marketing site for Nexis, live at <a href="https://nexisdev.org">nexisdev.org</a>.
+  The showcase site for <a href="https://github.com/rwetz/Nexis">Nexis</a>, live at <a href="https://nexisdev.org">nexisdev.org</a>.
 </p>
 
 <p align="center">
-  <a href="https://github.com/rwetz/nexis-website/actions/workflows/deploy.yml"><img src="https://github.com/rwetz/nexis-website/actions/workflows/deploy.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-222B36?labelColor=101319" alt="License"></a>
+  <a href="https://github.com/rwetz/nexis-website/actions/workflows/deploy.yml"><img src="https://github.com/rwetz/nexis-website/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F2A93B?labelColor=18181B" alt="License: MIT"></a>
 </p>
 
-![The Nexis editor, as shown on the site](assets/editor.webp)
+![The hero: a liquid chrome heptagram above the chrome Nexis wordmark, with Download and GitHub buttons](docs/main.png)
 
-The single-page marketing site for **[Nexis](https://github.com/rwetz/Nexis)**, an
-open-source, AI-native terminal & developer environment (Tauri + React, under
-10 MB, zero telemetry).
+A single scrolling page built around one object. It opens on a dark screen with a
+liquid chrome heptagram; any click, scroll or key spins it up into the hero. From
+there the page runs through real 60 fps footage of Nexis, a metal marquee of
+everything in the box, what is new in 1.33 and 1.34, and the mark again in
+liquid glass, before the chrome returns for the close.
 
-Live at **[nexisdev.org](https://nexisdev.org)**.
+## Features
 
-## Stack
-
-- **[Next.js 16](https://nextjs.org)** (App Router): static export
-- **React 19** + **TypeScript**
-- **[Tailwind CSS v4](https://tailwindcss.com)** + **[shadcn/ui](https://ui.shadcn.com)**
-- **[framer-motion](https://www.framer.com/motion/)** for scroll/stagger animation
-- **[lucide-react](https://lucide.dev)** icons
-- **Inter** + **JetBrains Mono** (via `next/font`), the open substitute for the
-  licensed CursorGothic display face
-
-The visual language follows a Cursor-style design system: a warm cream canvas
-(`#f7f7f4`), warm-ink text (`#26251e`), a single scarce orange CTA (`#f54e00`),
-hairline-only depth, and an 80px section rhythm.
-
-## What's on the page
-
-| Section | Notes |
+| Section | What it does |
 |---|---|
-| Nav | Sticky, signature mark + Nexis wordmark, anchor links |
-| Hero | Live GitHub stats (stars + latest release, cached in `sessionStorage`) |
-| Features | 10 capability cards |
-| Shortcuts + Panels | Dark band: 10 keyboard shortcuts, 23 sidebar panels |
-| Showcase | 8 captioned product screenshots |
-| Interactive demo | A working fake-IDE: real mini-shell (`help`, `ls`, `git status`, `nexis -v`, history), syntax-highlighted editor, clickable file tree/tabs, seeded AI panel |
-| CTA + Footer | Repo links + Apache-2.0 attribution to upstream Terax |
+| Welcome | Full-screen liquid chrome heptagram (WebGL). Ripples on entry, then lifts into the hero |
+| Hero | Chrome wordmark, live latest release from the GitHub API, app frame that tilts flat on scroll |
+| Reel | Pinned for four screens: Terminal, Editor, Agent, Glass. Clips wipe in as you scroll |
+| Surfaces | Two counter-scrolling marquees, skewed by scroll velocity |
+| New | Bento of 1.33 and 1.34 headlines with live details (error code ticker, settings search) |
+| Numbers | Count-up stats |
+| Glass | The mark as liquid glass refracting 3D type, in its own lazily mounted canvas |
+| Close | The chrome mark returns behind the download call |
 
-## Local development
+Colours are the Nexis default dark theme without the rainbow accent: slate surfaces,
+frost text, coral brand, violet from the default welcome background.
 
-Requires **Node 20+**.
+## Keys
+
+| Keys | |
+|---|---|
+| <kbd>Enter</kbd> <kbd>Space</kbd> <kbd>↓</kbd> <kbd>PgDn</kbd> | Leave the welcome screen |
+| <kbd>Esc</kbd> | Close the mobile menu |
+
+## Install
+
+Nothing to install to view it: open [nexisdev.org](https://nexisdev.org).
+
+From source (Node 20+):
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-```
-
-Other scripts:
-
-```bash
-npm run build    # static export -> ./out
-npm run start    # serve a production build (Node host only, not Pages)
+npm run build    # static export to ./out
+npm run start    # serve ./out
 npm run lint
 ```
 
-> Using `nvm` + fish? Make Node visible once with
-> `fish_add_path ~/.nvm/versions/node/v20.20.2/bin`.
+## Configuration
 
-## Deployment (GitHub Pages)
+| Path | Purpose |
+|---|---|
+| `lib/content.ts` | Copy, links, reel order, marquee, numbers |
+| `lib/stage-store.ts` | Shared scroll and pointer state read by the WebGL stage each frame |
+| `components/stage/` | Heptagram extrusion, liquid chrome shader, chrome and glass canvases |
+| `components/site/` | Page sections |
+| `public/media/` | Footage (1920x1080, 60 fps H.264) and AVIF/WebP posters |
+| `public/CNAME` | Custom domain |
 
-The site is a **static export** (`output: 'export'` in
-[`next.config.ts`](next.config.ts), images `unoptimized`) and deploys via GitHub
-Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):
+### Footage
 
-1. **Settings → Pages → Build and deployment → Source: _GitHub Actions_.**
-2. Every push to `main` builds `./out` and publishes it.
+Every clip is real Nexis v1.34.0 on the default theme, captured at 60 fps from a
+4K display with ffmpeg `ddagrab` and NVENC, then downscaled with Lanczos:
 
-### Custom domain
+```bash
+ffmpeg -f lavfi -i "ddagrab=framerate=60:offset_x=X:offset_y=Y:video_size=WxH,hwdownload,format=bgra"   -c:v hevc_nvenc -preset p1 -rc constqp -qp 14 raw.mp4
+ffmpeg -i raw.mp4 -vf "scale=1920:1080:flags=lanczos,format=yuv420p" -r 60   -c:v libx264 -preset slow -crf 21 -movflags +faststart out.mp4
+```
 
-[`public/CNAME`](public/CNAME) pins the domain to `nexisdev.org`. Point DNS at
-GitHub Pages:
+Respect `prefers-reduced-motion`: the welcome screen is skipped, videos stay on
+their posters and the marquee stops.
 
-| Type | Name | Value |
-|---|---|---|
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| AAAA | `@` | `2606:50c0:8000::153` |
-| AAAA | `@` | `2606:50c0:8001::153` |
-| AAAA | `@` | `2606:50c0:8002::153` |
-| AAAA | `@` | `2606:50c0:8003::153` |
+## Development
 
-(For a `www` subdomain instead, use a `CNAME` record → `rwetz.github.io`.) Enable
-**Enforce HTTPS** in Settings → Pages once the certificate is issued.
+Static export (`output: "export"`) deployed to GitHub Pages by
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push to
+`main`. The WebGL stages are client-only dynamic imports, so three.js (about 1 MB)
+loads after the page is interactive and never blocks the HTML.
 
-## Assets
-
-Real screenshots + signature live in [`assets/`](assets) and are wired through
-`components/nexis/screenshot-images.ts`. Swap any file in place to update the
-showcase; filenames are already mapped.
+| Task | Where |
+|---|---|
+| Update for a release | [`docs/RELEASE.md`](docs/RELEASE.md): version, the "New." cards in `lib/whats-new.ts`, numbers |
+| Check frame rate | Open the site with `?perf` for a live FPS meter per section |
 
 ## License
 
-Original site code is [MIT](LICENSE). The adapted React Bits Magnet and
-SpotlightCard components retain their separate MIT + Commons Clause terms in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Nexis itself is Apache-2.0,
-forked from [Terax](https://github.com/crynta/terax-ai) by crynta.
-
-## Static production preview and performance
-
-`npm run build` renders the site with Next.js and finalizes the static export.
-The published HTML uses the small `public/site.js` enhancement script for the
-menu, screenshot gallery, and viewport-aware video. It does not load React
-hydration or Next's client router. Links are ordinary document/anchor links.
-The export finalizer fails if a project client component is added, so a future
-interactive feature cannot silently lose its behavior. Test the production
-export, not only the Next development server, when changing these interactions.
-
-`npm run preview` serves `out/` at `http://127.0.0.1:4173` with gzip and cache
-headers. The preview server represents compressed static hosting; it is not
-production deployment verification. Lighthouse uses its default mobile
-simulation, with a separate `--preset=desktop` run for desktop.
-
-Images are committed derivatives of the real app captures. Regenerate with
-`node scripts/optimize-images.mjs` (Sharp is installed by Next). Fonts are renamed
-Latin subsets of Inter and JetBrains Mono, covering weights 400-600. Original
-WOFF2 files and OFL licenses are in `assets/fonts/`. Regenerate with
-`python scripts/subset-fonts.py` after installing `fonttools` and `brotli`.
-Characters outside the subset use the browser's font fallback. Fonts use optional
-loading to avoid a late font swap on slow connections.
+Site code is [MIT](LICENSE). Third-party work is listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Nexis itself is Apache-2.0, inspired
+by [Terax](https://github.com/crynta/terax-ai) by crynta.
 
 ---
 

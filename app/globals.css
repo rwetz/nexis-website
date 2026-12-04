@@ -1,300 +1,177 @@
+/* ╔══════════════════════════════════════╗
+   ║  Ryan Wetzstein                      ║
+   ║  Website                             ║
+   ║  2026                                ║
+   ╚══════════════════════════════════════╝ */
+
 @import "tailwindcss";
-@import "shadcn/tailwind.css";
 
-.skip-link { position: fixed; z-index: 1000; top: .75rem; left: .75rem; transform: translateY(-200%); padding: .7rem 1rem; border-radius: .5rem; background: #fff; color: #26251e; outline: 2px solid #f54e00; }
-.skip-link:focus { transform: translateY(0); }
-
-@custom-variant dark (&:is(.dark *));
-
-/* ------------------------------------------------------------------ */
-/*  shadcn semantic tokens -> Tailwind utilities (remapped to the      */
-/*  Cursor-style design system in designsystem.md)                     */
-/* ------------------------------------------------------------------ */
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-code);
-  --font-heading: var(--font-inter);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-}
-
+/* Nexis default theme, dark (nexis-design globals.css). The rainbow accent is
+ * deliberately absent: one coral brand hue, one violet from the default
+ * welcome background, everything else a cool slate ramp. */
 :root {
-  --font-code: ui-monospace, SFMono-Regular, Consolas, monospace;
-  --radius: 0.75rem; /* 12px card radius */
+  --bg: oklch(0.148 0.004 228.8);
+  --bg-raised: oklch(0.185 0.006 226);
+  --card: oklch(0.218 0.008 223.9);
+  --muted: oklch(0.275 0.011 216.9);
+  --fg: oklch(0.987 0.002 197.1);
+  --fg-soft: oklch(0.872 0.007 219.6);
+  --fg-dim: oklch(0.723 0.014 214.4);
+  --fg-faint: oklch(0.56 0.021 213.5);
+  --line: oklch(1 0 0 / 8%);
+  --line-strong: oklch(1 0 0 / 14%);
+  --brand: oklch(0.72 0.15 35);
+  --brand-ink: oklch(0.148 0.004 228.8);
+  --violet: oklch(0.47 0.27 280);
+  --glacier: oklch(0.77 0.08 245);
 
-  /* Surface + text (designsystem.md) */
-  --background: #f7f7f4;        /* canvas — warm cream */
-  --foreground: #26251e;        /* ink — warm near-black */
-  --card: #ffffff;              /* surface-card */
-  --card-foreground: #26251e;
-  --popover: #ffffff;
-  --popover-foreground: #26251e;
-
-  /* Brand — Cursor Orange, used scarcely */
-  --primary: #f54e00;
-  --primary-foreground: #ffffff;
-
-  --secondary: #e6e5e0;         /* surface-strong */
-  --secondary-foreground: #26251e;
-  --muted: #efeee8;             /* hairline-soft used as muted fill */
-  --muted-foreground: #807d72;  /* muted text */
-  --accent: #e6e5e0;
-  --accent-foreground: #26251e;
-  --destructive: #cf2d56;       /* semantic error */
-
-  --border: #e6e5e0;            /* hairline */
-  --input: #cfcdc4;             /* hairline-strong */
-  --ring: #f54e00;
-
-  --chart-1: #dfa88f;
-  --chart-2: #9fc9a2;
-  --chart-3: #9fbbe0;
-  --chart-4: #c0a8dd;
-  --chart-5: #c08532;
-
-  /* sidebar tokens (unused, kept for shadcn components) */
-  --sidebar: #fafaf7;
-  --sidebar-foreground: #26251e;
-  --sidebar-primary: #f54e00;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e6e5e0;
-  --sidebar-accent-foreground: #26251e;
-  --sidebar-border: #e6e5e0;
-  --sidebar-ring: #f54e00;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ------------------------------------------------------------------ */
-/*  Nexis custom tokens — additive namespace                           */
-/*  (generates bg-*, text-*, border-* utilities + runtime CSS vars)    */
-/* ------------------------------------------------------------------ */
-@theme {
-  /* Surfaces & hairlines */
-  --color-canvas: #f7f7f4;
-  --color-canvas-soft: #fafaf7;
-  --color-surface-card: #ffffff;
-  --color-surface-strong: #e6e5e0;
-  --color-hairline: #e6e5e0;
-  --color-hairline-soft: #efeee8;
-  --color-hairline-strong: #cfcdc4;
-
-  /* Text */
-  --color-ink: #26251e;
-  --color-body: #5a5852;
-  --color-body-strong: #26251e;
-  --color-ink-muted: #807d72;
-  --color-muted-soft: #a09c92;
-
-  /* Brand */
-  --color-brand: #f54e00;
-  --color-brand-active: #ff6b2f;
-  --color-on-brand: #171b1e;
-
-  /* AI-timeline pastels (scoped chromatic depth) */
-  --color-tl-thinking: #dfa88f;
-  --color-tl-grep: #9fc9a2;
-  --color-tl-read: #9fbbe0;
-  --color-tl-edit: #c0a8dd;
-  --color-tl-done: #c08532;
-
-  /* Semantic */
-  --color-success: #1f8a65;
-  --color-error: #cf2d56;
-
-  /* Dark shell (shortcuts + CTA bands) */
-  --color-shell: #181d26;
-
-
-  /* Radius extras */
-  --radius-pill: 9999px;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-fg: var(--fg);
+  --color-soft: var(--fg-soft);
+  --color-dim: var(--fg-dim);
+  --color-faint: var(--fg-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-violet: var(--violet);
+  --color-glacier: var(--glacier);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ease-fluid: var(--ease);
+  --ease-out-expo: var(--ease-out);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  html {
-    @apply font-sans antialiased;
-    scroll-behavior: smooth;
-  }
-  body {
-    @apply bg-canvas text-ink;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    -webkit-font-smoothing: antialiased;
-  }
+html {
+  background: var(--bg);
+  color: var(--fg);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Product-first hero: restrained copy above a full-width workspace. */
-.nexis-nav { background: #111822; border-color: #2b333e; }
-.nexis-nav .text-ink, .nexis-nav .text-body { color: #d7dbe1; }
-.nexis-nav a:hover { color: #fff; }
-.nexis-nav img[alt="Signature"] { filter: invert(1); }
-.nexis-nav #mobile-navigation { background: #111822; border-color: #2b333e; }
-.nexis-nav .bg-surface-card { background: #202936; border-color: #394453; }
-.nexis-nav .hover\:bg-surface-strong:hover { background: #202936; }
-.nexis-nav a.bg-brand:hover { color: #171b1e; }
-.hero-stage { position: relative; isolation: isolate; overflow: hidden; background: #111822; color: #f7f7f4; }
-.hero-stage::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background-image: linear-gradient(#ffffff06 1px, transparent 1px), linear-gradient(90deg, #ffffff06 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(transparent, #000 40%, transparent 90%); }
-.hero-layout { display: grid; justify-items: center; gap: 4rem; max-width: 1240px; margin: 0 auto; padding: 4.5rem 1.25rem 0; }
-.hero-copy { min-width: 0; text-align: center; }
-.hero-eyebrow { margin-bottom: 1.25rem; font-size: .875rem; font-weight: 500; color: #b5bdc8; }
-.hero-title { max-width: 900px; margin: 0 auto; font-size: clamp(2rem, 4.1vw, 3.5rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.14; text-wrap: balance; }
-.hero-title span { display: block; color: #ff8b5c; }
-.hero-description { max-width: 54ch; margin: 1.5rem auto 0; font-size: 1.125rem; line-height: 1.6; color: #b5bdc8; text-wrap: pretty; }
-.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 1.75rem; }
-.hero-download { transition: background-color .2s, transform .2s; }
-.hero-download:active { transform: translateY(1px); }
-.hero-source { display: inline-flex; align-items: center; gap: .35rem; padding: .625rem 0; font-size: .875rem; font-weight: 500; color: #d7dbe1; text-underline-offset: 4px; }
-.hero-source:hover { color: #fff; text-decoration: underline; }
-.hero-source:focus-visible, .hero-preview:focus-visible { outline: 2px solid #ff8b5c; outline-offset: 5px; border-radius: 4px; }
-.hero-preview { display: block; width: 100%; overflow: hidden; border: 1px solid #394453; border-radius: 12px; background: #171b1e; box-shadow: 0 24px 60px -24px #070b12; transition: border-color .2s; }
-.hero-preview:hover { border-color: #ff8b5c; }
-.hero-preview img { display: block; width: 100%; height: auto; }
-@media (max-width: 767px) {
-  .hero-layout { gap: 2.5rem; padding-top: 2.75rem; }
-  .hero-title { font-size: clamp(1.75rem, 7vw, 3rem); max-width: 520px; }
-  .hero-title span { display: inline; }
-  .hero-description { font-size: 1rem; margin-top: 1.25rem; max-width: 35ch; }
-  .hero-actions { gap: 1.25rem; margin-top: 1.5rem; }
+html.lenis,
+html.lenis body {
+  height: auto;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-download, .hero-preview { transition: none; }
-  .hero-download:active { transform: none; }
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
-.features-stage { background: #111822; }
-.feature-heading { font-size: clamp(2.8rem, 5.3vw, 5.5rem); line-height: 1.02; letter-spacing: -.06em; font-weight: 500; }
-.feature-heading span { color: #ff8b5c; }
-.spotlight-card { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; background: #1a2430; transition: border-color .3s, transform .3s; }
-.spotlight-card:hover { border-color: rgba(255,132,78,.45); transform: translateY(-4px); }
-.spotlight-glow { position: absolute; inset: 0; pointer-events: none; transition: opacity .3s; }
-.magnet-inner { transition: transform .25s cubic-bezier(.22,1,.36,1); }
-.feature-detail { border: 1px solid rgba(255,255,255,.11); border-radius: 12px; background: rgba(255,255,255,.035); }
-.feature-detail summary { display: flex; align-items: center; gap: .9rem; cursor: pointer; list-style: none; padding: 1.05rem 1.2rem; }
-.feature-detail summary::-webkit-details-marker { display: none; }
-.feature-detail summary:hover { color: #ffad85; }
-.feature-detail summary:focus-visible { outline: 2px solid #ff8650; outline-offset: 3px; border-radius: 10px; }
-.feature-detail[open] { border-color: rgba(255,132,78,.35); }
-.feature-chevron { transition: transform .2s; }
-.feature-detail[open] .feature-chevron { transform: rotate(180deg); }
-.showcase-stage { background: #f2f0e9; }
-.showcase-stage .feature-heading span { color: #d84a11; }
-.gallery-window { overflow: hidden; border: 1px solid #bfc3c5; border-radius: 16px; background: #121a26; box-shadow: 0 24px 60px -35px rgba(19,28,39,.45); }
-.gallery-toolbar { display: flex; align-items: center; gap: 6px; height: 37px; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,.13); background: #1c2634; }
-.gallery-toolbar span { width: 8px; height: 8px; border-radius: 50%; background: #687788; }
-.gallery-toolbar span:first-child { background: #e57259; }
-.gallery-toolbar span:nth-child(2) { background: #e9b75d; }
-.gallery-toolbar span:nth-child(3) { background: #66a989; }
-.gallery-toolbar p { margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 10px var(--font-jetbrains), monospace; letter-spacing: .1em; color: #aab6c6; }
-.gallery-image-wrap { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; background: #141d29; }
-.gallery-image { position: absolute; inset: 0; display: grid; place-items: center; }
-.gallery-image img { max-height: 100%; }
-.gallery-arrow { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #c9cbc8; border-radius: 50%; background: white; color: #26251e; transition: transform .2s, border-color .2s; }
-.gallery-arrow:hover { transform: translateY(-2px); border-color: #f54e00; }
-.gallery-arrow:focus-visible, .gallery-tab:focus-visible { outline: 2px solid #f54e00; outline-offset: 3px; }
-.gallery-selector { display: flex; gap: .5rem; overflow-x: auto; padding: 0 0 .6rem; scrollbar-width: thin; }
-.gallery-tab { display: flex; align-items: center; gap: .6rem; flex: 0 0 auto; padding: .72rem .85rem; border: 1px solid #d6d7d2; border-radius: 8px; background: white; font-size: .82rem; font-weight: 500; color: #57544c; transition: border-color .2s, background-color .2s, color .2s; }
-.gallery-tab:hover { border-color: #f54e00; color: #26251e; }
-.gallery-tab-active { border-color: #f54e00; background: #fff1e9; color: #9e3300; }
-.gallery-tab-number { font-family: var(--font-jetbrains), monospace; font-size: .7rem; }
-@media (prefers-reduced-motion: reduce) {
-  .magnet-inner, .spotlight-card, .spotlight-glow, .gallery-arrow, .gallery-tab, .feature-chevron { transition: none; }
-  .spotlight-card:hover { transform: none; }
-  .spotlight-glow { display: none; }
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
-/* ------------------------------------------------------------------ */
-/*  Editorial display type — CursorGothic substitute (Inter @400,      */
-/*  negative tracking). Never bold: the magazine voice depends on it.  */
-/* ------------------------------------------------------------------ */
-@layer components {
-  .display-mega {
-    font-weight: 400;
-    font-size: clamp(2rem, 7vw, 72px);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-  }
-  .display-lg {
-    font-weight: 400;
-    font-size: clamp(1.75rem, 4vw, 36px);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-  .display-md {
-    font-weight: 400;
-    font-size: clamp(1.4rem, 3vw, 26px);
-    line-height: 1.25;
-    letter-spacing: -0.0125em;
-  }
-  .display-sm {
-    font-weight: 400;
-    font-size: 22px;
-    line-height: 1.3;
-    letter-spacing: -0.005em;
-  }
-  .caption-label {
-    font-weight: 600;
-    font-size: 11px;
-    line-height: 1.4;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-  }
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
 
-  /* Recurring dotted texture (light sections) */
-  .dot-grid {
-    background-image: radial-gradient(
-      circle,
-      color-mix(in oklch, var(--color-ink) 7%, transparent) 1px,
-      transparent 1px
+::selection {
+  background: color-mix(in oklch, var(--brand) 40%, transparent);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 80;
+  top: 0.75rem;
+  left: 0.75rem;
+  transform: translateY(-200%);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Fixed film grain. Never on a scrolling element (high-end-visual-design §6). */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Double bezel: a machined tray holding a glass plate. */
+.bezel {
+  border-radius: 2rem;
+  padding: 0.4rem;
+  background: linear-gradient(180deg, oklch(1 0 0 / 7%), oklch(1 0 0 / 2%));
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 40px 120px -40px oklch(0 0 0 / 70%);
+}
+.bezel > .core {
+  border-radius: calc(2rem - 0.4rem);
+  overflow: hidden;
+  background: var(--bg-raised);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 10%),
+    inset 0 0 0 1px oklch(1 0 0 / 5%);
+}
+
+/* Chrome text: a cold metal ramp with a moving specular band. */
+.chrome-text {
+  background:
+    linear-gradient(
+      100deg,
+      transparent 30%,
+      oklch(1 0 0 / 0.9) 45%,
+      transparent 55%
+    ) -200% 0 / 200% 100% no-repeat,
+    linear-gradient(
+      180deg,
+      oklch(0.99 0 0) 0%,
+      oklch(0.82 0.01 230) 38%,
+      oklch(0.42 0.012 230) 52%,
+      oklch(0.9 0.008 230) 64%,
+      oklch(0.62 0.01 230) 100%
     );
-    background-size: 22px 22px;
-  }
-  .dot-grid-dark {
-    background-image: radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.05) 1px,
-      transparent 1px
-    );
-    background-size: 22px 22px;
-  }
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Tight tracking pulls the last glyph past the box, and background-clip
+     paints only inside it. Pad the box out and pull the layout back in. */
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: chrome-sweep 7s var(--ease) infinite;
+}
+@keyframes chrome-sweep {
+  0%, 40% { background-position: -200% 0, 0 0; }
+  80%, 100% { background-position: 200% 0, 0 0; }
 }
 
-/* Defer offscreen layout and font work while retaining section scroll space. */
-#features, #shortcuts, #showcase, #tour, main > section:last-child, footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
 
-[hidden] { display: none !important; }
-
-
-section[id], #main-content { scroll-margin-top: 4rem; }
+@media (prefers-reduced-motion: reduce) {
+  .chrome-text,
+  .marquee-track {
+    animation: none;
+  }
+}
