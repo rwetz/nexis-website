@@ -182,7 +182,7 @@ export function Experience() {
         <Surfaces />
         <WhatsNew />
         <Numbers />
-        <Glass />
+        <Glass preload={entered} />
         <Outro ref={outroRef} version={gh.version} />
       </main>
       <Footer />
